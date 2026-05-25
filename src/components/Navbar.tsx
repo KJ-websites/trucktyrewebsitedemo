@@ -11,7 +11,7 @@ function cn(...inputs: ClassValue[]) {
 
 const navLinks = [
   { name: 'Avaleht', path: '/' },
-  { name: 'Teenused', path: '/services' },
+  { name: 'Hinnakiri', path: '/services' },
   { name: 'Kontakt', path: '/contact' },
 ];
 
@@ -37,12 +37,8 @@ export function Navbar() {
       <div className="w-full flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <Link to="/" className="flex items-center gap-3 group z-50">
-            <div className="w-10 h-10 bg-[#F97316] rounded-md flex items-center justify-center font-bold text-black transition-colors hover:bg-orange-600">
-              <Wrench size={20} />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold tracking-tighter text-white uppercase leading-none">TRUCKTYRE<span className="text-[#F97316]">.</span></h1>
-              <p className="hidden md:block text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mt-1">Professionaalne Remont & Hooldus</p>
+            <div className="h-12 md:h-16 flex items-center justify-center overflow-hidden transition-transform hover:scale-105">
+              <img src="/logo.png" alt="TruckTyre" className="h-full w-auto object-contain rounded" />
             </div>
           </Link>
         </div>
@@ -84,7 +80,7 @@ export function Navbar() {
         {/* Info Area (Desktop) */}
         <div className="hidden md:block text-right">
           <p className="text-xs text-zinc-400 uppercase font-bold">Broneeri aeg</p>
-          <p className="text-lg font-bold text-white leading-none mt-1">+372 555 1234</p>
+          <p className="text-lg font-bold text-white leading-none mt-1">+372 5353 1000</p>
         </div>
 
         {/* Mobile Navigation */}
@@ -111,7 +107,7 @@ export function Navbar() {
               ))}
               <div className="pt-4 border-t border-zinc-800">
                 <p className="text-xs text-zinc-400 uppercase font-bold mb-1">Broneeri aeg</p>
-                <p className="text-xl font-bold text-white">+372 555 1234</p>
+                <p className="text-xl font-bold text-white">+372 5353 1000</p>
               </div>
             </motion.div>
           )}

@@ -1,35 +1,55 @@
 import { motion } from 'motion/react';
-import { Cog, Activity, Wrench, Disc, ArrowRight } from 'lucide-react';
+import { ArrowRight, Disc, Wrench, ShieldCheck, Cog, FileWarning, Package } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const services = [
+const pricingCategories = [
   {
-    id: 'general',
-    title: 'Mootorsõidukite Üldremont',
-    icon: Wrench,
-    desc: 'Teostame kõikvõimalikke remonditöid nii sõiduautodele kui ka rasketehnikale. Pakume lahendusi alates pisivigadest kuni sildade ja käigukastide kapitaalremondini.',
-    image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=1000',
-  },
-  {
-    id: 'maintenance',
-    title: 'Regulaarne Hooldus',
-    icon: Cog,
-    desc: 'Enneta suuremaid rikkeid õigeaegse hooldusega. Vahetame esmaklassiliste tootjate õlid, filtrid, rihmad ja kontrollime teie sõiduki üldist tehnilist seisukorda.',
-    image: 'https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&q=80&w=1000',
-  },
-  {
-    id: 'diagnostics',
-    title: 'Diagnostika',
-    icon: Activity,
-    desc: 'Kaasaegne arvutidiagnostika aitab meil täpselt tuvastada elektrisüsteemide, mootorite ja erinevate juhtplokkide vead spetsiifilise tarkvara abil.',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1000',
-  },
-  {
-    id: 'tires',
-    title: 'Rehvitööd',
+    title: "Põhiteenused",
     icon: Disc,
-    desc: 'Veoautode, eritehnika ja sõiduautode rehvivahetus, tasakaalustamine, parandus ja mustri taastamine profiseadmetega – kiirelt ja soodsalt.',
-    image: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80&w=1000',
+    items: [
+      { name: "Veoauto ratta vahetus", price: "14 € / tk" },
+      { name: "Rehv veljelt maha + peale", price: "14 € / tk" },
+    ]
+  },
+  {
+    title: "Tasakaal ja Hooldus",
+    icon: Cog,
+    items: [
+      { name: "Tasakaalustamine", price: "17 € / tk" },
+      { name: "Rehvi pumpamine", price: "2.50 € / tk" },
+    ]
+  },
+  {
+    title: "Rehvi Remont",
+    icon: Wrench,
+    items: [
+      { name: "Rehvi remont", price: "40 – 80 € / tk" },
+      { name: "Remondimaterjalid", price: "10 – 30 €" },
+    ]
+  },
+  {
+    title: "Lisateenused",
+    icon: ShieldCheck,
+    items: [
+      { name: "Ventiili pikendus (topeltratas)", price: "8.50 €" },
+      { name: "Velje puhastus", price: "3.50 € / tk" },
+    ]
+  },
+  {
+    title: "Lisatasud",
+    icon: FileWarning,
+    items: [
+      { name: "Väljakutse", price: "50 € / tund" },
+      { name: "Rasked / erilahendused", price: "kokkuleppel" },
+    ]
+  },
+  {
+    title: "Paketid",
+    icon: Package,
+    items: [
+      { name: "6 ratta vahetus", price: "220 – 260 €" },
+      { name: "Täisteenus (vahetus + montaaž)", price: "250 – 320 €" },
+    ]
   }
 ];
 
@@ -41,61 +61,60 @@ export function Services() {
            initial={{ opacity: 0, y: 20 }}
            animate={{ opacity: 1, y: 0 }}
            transition={{ duration: 0.6 }}
-           className="mb-12 max-w-2xl bg-zinc-900 industrial-border rounded-lg p-8"
+           className="mb-12 w-full bg-zinc-900 border border-zinc-800 rounded-lg p-8 md:p-12 relative overflow-hidden"
         >
-          <div className="inline-block bg-[#F97316] text-black font-extrabold text-[10px] px-3 py-1.5 mb-6 rounded uppercase tracking-widest">
-             Kõik Ühest Kohast
+          <div className="absolute inset-0 z-0">
+             <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80&w=2600" className="w-full h-full object-cover opacity-60 mix-blend-luminosity" alt="Tires" />
+             <div className="absolute inset-0 bg-gradient-to-r from-zinc-900 via-zinc-900/70 to-transparent"></div>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 uppercase tracking-tighter leading-none">
-             Meie <span className="text-[#F97316]">Teenused</span>
-          </h1>
-          <p className="text-zinc-400 text-sm md:text-base leading-relaxed font-medium">
-             Pakume laia valikut teenuseid standardhooldusest rasketehnika kapitaalremondini. Meie eksperdid hoiavad teie autopargi parimas sõidukorras.
-          </p>
+          <div className="relative z-10 max-w-2xl">
+            <div className="inline-block bg-[#F97316] text-black font-extrabold text-[10px] px-3 py-1.5 mb-6 rounded uppercase tracking-widest">
+               Hinnakiri
+            </div>
+            <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 uppercase tracking-tighter leading-none">
+               Meie teenused ja <span className="text-[#F97316]">hinnakiri</span>
+            </h1>
+            <p className="text-zinc-400 text-sm md:text-base leading-relaxed font-medium">
+               Tutvuge meie teenuste ja hindadega. Pakume professionaalset veoautode ja rasketehnika rehviremonti, hooldust ning erilahendusi.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((service, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pricingCategories.map((category, idx) => (
              <motion.div
-                key={service.id}
+                key={category.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="group bg-[#141414] rounded-lg overflow-hidden industrial-border flex flex-col hover:border-[#F97316]/50 transition-colors"
-                id={service.id}
+                className="group bg-[#141414] rounded-lg p-6 industrial-border flex flex-col hover:border-[#F97316]/50 transition-colors relative overflow-hidden"
              >
-               <div className="h-48 sm:h-56 w-full relative overflow-hidden border-b border-zinc-500/20">
-                  <div className="absolute inset-0 bg-neutral-950/60 z-10 transition-colors duration-500" />
-                  <img 
-                    src={service.image} 
-                    alt={service.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 mix-blend-luminosity"
-                  />
-                  
-                  <div className="absolute top-4 left-4 z-20 bg-zinc-800 w-10 h-10 rounded flex items-center justify-center industrial-border group-hover:bg-zinc-700 transition-colors">
-                    <service.icon size={20} className="text-[#F97316]" />
+                <div className="flex items-center gap-4 border-b border-zinc-800 pb-4 mb-4">
+                  <div className="bg-zinc-800 p-2 rounded text-[#F97316]">
+                    <category.icon size={20} />
                   </div>
-                  <div className="absolute bottom-4 right-4 z-20 text-5xl font-extrabold text-white/5 tracking-tighter mix-blend-overlay">
-                    0{idx + 1}
-                  </div>
-               </div>
-               
-               <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-lg font-bold text-white mb-2 tracking-wide uppercase">{service.title}</h3>
-                  <p className="text-zinc-500 leading-relaxed text-xs mb-6 flex-1">
-                    {service.desc}
-                  </p>
-                  
-                  <Link 
-                    to="/contact" 
-                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#F97316] hover:text-orange-400 transition-colors w-fit"
-                  >
-                    Küsi hinnapakkumist <ArrowRight size={14} />
-                  </Link>
-               </div>
+                   <h3 className="text-sm font-bold text-white uppercase tracking-wider">{category.title}</h3>
+                </div>
+                <div className="flex-1 flex flex-col gap-3">
+                   {category.items.map(item => (
+                     <div key={item.name} className="flex justify-between items-center text-xs font-medium">
+                       <span className="text-zinc-400">{item.name}</span>
+                       <span className="text-white bg-zinc-900 border border-zinc-800 px-2 py-1 rounded">{item.price}</span>
+                     </div>
+                   ))}
+                </div>
              </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8 text-center bg-zinc-900 industrial-border rounded-lg p-8">
+            <Link 
+              to="/contact" 
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F97316] hover:text-orange-400 transition-colors w-fit border border-[#F97316]/30 px-6 py-3 rounded hover:border-[#F97316]"
+            >
+              Küsi personaalset hinnapakkumist <ArrowRight size={14} />
+            </Link>
         </div>
       </div>
     </div>
